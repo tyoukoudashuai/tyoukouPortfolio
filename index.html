@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:,"><title>NEPTUNE — Hao Zhang</title>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <img id="firstViewLogo" src="/アセット 7.svg" alt="Neptune">
+    <div id="voyage-ui" hidden>
+      <header>
+        <span><i></i>PORTFOLIO <b>/ 2027</b></span>
+        <img src="/eye.webp" alt="" draggable="false">
+        <span><em id="act-name"></em><i></i></span>
+      </header>
+      <footer>
+        <div class="route"><em id="act-count"></em><div class="segments"></div></div>
+        <div class="guide">
+          <svg viewBox="0 0 24 44" aria-hidden="true"><path d="M12 0V42 M2 32L12 42L22 32" fill="none" stroke="currentColor"/></svg>
+          SCROLL TO EXPLORE
+        </div>
+        <div class="signature">ZHANG HAO</div>
+      </footer>
+    </div>
+    <div id="white" aria-hidden="true"></div>
+    <div id="scroll-track" aria-hidden="true"></div>
+    <div id="load-status" role="status" hidden></div>
+
+  <!-- ACT03 · 作品展示 -->
+
+<section id="work-panel" hidden>
+
+  <!-- 固定章节标题 -->
+  <div class="work-label">
+    <span class="work-status-dot"></span>
+    NEPTUNE / SELECTED WORKS
+  </div>
+
+  <!-- 作品编号 -->
+  <div class="work-number" id="work-number">
+    01 / 06
+  </div>
+
+  <!-- 作品标题 -->
+  <h2 id="work-title">
+    Project Name
+  </h2>
+
+  <!-- 作品预览 -->
+  <div class="work-preview">
+
+    <img id="work-image" alt="" hidden>
+
+  </div>
+
+  <!-- 作品类型 -->
+  <div id="work-category">
+    WEB DESIGN
+  </div>
+
+  <!-- 作品介绍 -->
+  <p id="work-description"></p>
+
+  <!-- 作品链接 -->
+  <div class="work-action">
+
+    <a id="work-link" hidden
+       target="_blank"
+       rel="noopener noreferrer">
+
+      VIEW PROJECT
+      <span>↗</span>
+
+    </a>
+
+  </div>
+
+  <!-- 固定底部 -->
+  <div class="work-footer">
+
+    <span>PROJECT ARCHIVE</span>
+
+    <span>SCROLL TO EXPLORE ↓</span>
+
+  </div>
+
+</section>
+
+<!-- ACT03 · ABOUT ME -->
+
+  <section id="about-panel" hidden>
+
+    <div class="about-label">
+
+      <span class="work-status-dot"></span>
+
+      NEPTUNE / ABOUT ME
+
+    </div>
+
+    <div class="about-index">
+
+      02 / PROFILE
+
+    </div>
+
+    <h2 class="about-name">
+
+      HAO<br>
+      ZHANG
+
+    </h2>
+
+    <div class="about-role">
+
+      DESIGN & DEVELOPMENT
+
+    </div>
+
+    <p class="about-description">
+
+      デザインとテクノロジーを通して、
+      新しい体験を生み出すことに興味があります。
+
+      好奇心を原動力に、表現と技術の可能性を
+      探求しています。
+
+    </p>
+
+    <div class="about-skills">
+
+      <h3>TECHNICAL SKILLS</h3>
+
+      <div class="about-skill-list">
+
+        <span>HTML / CSS</span>
+        <span>JavaScript</span>
+        <span>Three.js</span>
+        <span>GSAP</span>
+        <span>Figma</span>
+
+      </div>
+
+    </div>
+
+    <div class="about-footer">
+
+      END OF THE JOURNEY
+
+    </div>
+
+  </section>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
+

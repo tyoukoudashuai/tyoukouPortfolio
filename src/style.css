@@ -1,0 +1,365 @@
+html, body { margin: 0; background: #000; scrollbar-width: none; overscroll-behavior-y: none; }
+html::-webkit-scrollbar { display: none; }
+#app, #white { position: fixed; inset: 0; pointer-events: none; }
+#app { background: #000; }
+canvas { display: block; width: 100%; height: 100%; }
+#scroll-track { width: 1px; pointer-events: none; }
+#white { z-index: 30; background: white; opacity: 0; }
+#load-status { position: fixed; left: 50%; top: 82%; transform: translateX(-50%);
+  color: #ccd9f5; background: #0a0f1c; padding: .6em 1em; z-index: 40;
+  font: 12px/1.6 system-ui; border-radius: 4px; }
+#firstViewLogo {
+  position: fixed;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85vw;
+  max-height: 100vh;
+  object-fit: contain;
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ==================================================
+   ACT03 · WORK UI DESIGN
+   ================================================== */
+#work-panel {
+  /* 🟢 作品展示调试端口 */
+  --panel-width: 29vw;
+  --panel-right: 3.2vw;
+  --panel-top: 50%;
+  --text-primary: #edf2fa;
+  --text-secondary: #a1a9b7;
+  --text-accent: #89a8d1;
+  --line-color: rgba(180, 205, 240, 0.2);
+  position: fixed;
+  right: var(--panel-right);
+  top: var(--panel-top);
+  transform: translateY(-50%);
+  width: var(--panel-width);
+  max-width: 520px;
+  z-index: 10;
+  color: var(--text-primary);
+  font-family:
+    "Inter",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  box-sizing: border-box;
+}
+
+/* 保证 JS 的 hidden 属性正常工作 */
+#work-panel[hidden],
+#work-panel [hidden] {
+  display: none !important;
+}
+
+/* ==================================================
+   01 · 章节标题
+   ================================================== */
+.work-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+  margin-bottom: 28px;
+  border-top: 1px solid var(--line-color);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+
+/* 小型信号标记 */
+.work-status-dot {
+  width: 5px;
+  height: 5px;
+  background: #a8cfff;
+  box-shadow: 0 0 8px rgba(168, 207, 255, 0.5);
+}
+
+/* ==================================================
+   02 · 作品编号
+   ================================================== */
+#work-number {
+  margin-bottom: 12px;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--text-secondary);
+}
+
+/* ==================================================
+   03 · 作品标题
+   ================================================== */
+#work-title {
+  margin: 0 0 24px;
+  font-size: clamp(26px, 2.8vw, 50px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+/* ==================================================
+   04 · 作品预览
+   ================================================== */
+.work-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line-color);
+  background: #070a10;
+}
+
+/* 图片 */
+#work-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 鼠标经过时轻微放大 */
+.work-preview:hover #work-image {
+  transform: scale(1.025);
+}
+
+/* 左上角定位线 */
+.work-preview::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-top: 1px solid #b2c9ed;
+  border-left: 1px solid #b2c9ed;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 右下角定位线 */
+.work-preview::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  border-bottom: 1px solid #b2c9ed;
+  border-right: 1px solid #b2c9ed;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ==================================================
+   05 · 作品分类
+   ================================================== */
+#work-category {
+  margin-top: 20px;
+  color: var(--text-accent);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+/* ==================================================
+   06 · 作品介绍
+   ================================================== */
+#work-description {
+  margin: 12px 0 20px;
+  min-height: 3.5em;
+  font-size: clamp(13px, 1vw, 16px);
+  line-height: 1.85;
+  color: var(--text-secondary);
+}
+
+/* ==================================================
+   07 · 查看作品
+   ================================================== */
+.work-action {
+  min-height: 32px;
+}
+
+#work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-color);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  transition: color 0.25s,
+              border-color 0.25s;
+}
+
+#work-link span {
+  transition: transform 0.3s ease;
+}
+
+#work-link:hover {
+  color: #a8cfff;
+  border-color: #a8cfff;
+}
+
+#work-link:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* ==================================================
+   08 · 底部固定信息
+   ================================================== */
+.work-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-color);
+  color: #929baa;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.09em;
+}
+
+/* ==================================================
+   ACT03 · ABOUT ME
+   ================================================== */
+#about-panel {
+  /* 🟢 About Me 调试端口 */
+  --panel-width: 34vw;
+  --panel-left: 5vw;
+  --panel-top: 50%;
+  --text-primary: #edf2fa;
+  --text-secondary: #a1a9b7;
+  --text-accent: #89a8d1;
+  --line-color: rgba(180, 205, 240, 0.2);
+  position: fixed;
+  left: var(--panel-left);
+  top: var(--panel-top);
+  transform: translateY(-50%);
+  width: var(--panel-width);
+  max-width: 560px;
+  z-index: 10;
+  color: var(--text-primary);
+  font-family:
+    "Inter",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+
+#about-panel[hidden] {
+  display: none !important;
+}
+
+.about-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+  margin-bottom: 36px;
+  border-top: 1px solid var(--line-color);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--text-secondary);
+}
+
+.about-index {
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--text-secondary);
+}
+
+.about-name {
+  margin: 20px 0;
+  font-size: clamp(60px, 6.5vw, 110px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+}
+
+.about-role {
+  margin-top: 28px;
+  color: var(--text-accent);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+
+.about-description {
+  margin: 28px 0;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 2;
+}
+
+.about-skills {
+  padding-top: 20px;
+  border-top: 1px solid var(--line-color);
+}
+
+.about-skills h3 {
+  margin: 0 0 16px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text-accent);
+}
+
+.about-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.about-footer {
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-color);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+}
+
+/* 短屏收紧留白，避免首尾被视口裁掉。 */
+@media (max-height: 680px) {
+  .about-label, .work-label { margin-bottom: 14px; padding-top: 10px; }
+  .about-name { font-size: min(6.5vw, 12vh); margin: 12px 0; }
+  .about-role, .about-footer, .work-footer { margin-top: 14px; }
+  .about-description { margin: 14px 0; line-height: 1.7; font-size: 14px; }
+  .about-skills, .about-footer { padding-top: 12px; }
+  .about-skills h3 { margin-bottom: 10px; }
+  #work-title { margin-bottom: 14px; }
+  .work-preview { max-height: 34vh; }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  #work-panel, #about-panel {
+    box-sizing: border-box;
+    top: auto; bottom: 0; left: 0; width: 100%; max-width: none;
+    transform: none; padding: 6vh 6vw 4vh;
+    background: linear-gradient(transparent, rgba(1, 4, 12, .91) 20%, #01040c);
+  }
+  .work-preview { max-height: 24vh; }
+  .work-label, .about-label { margin-bottom: 12px; }
+  .about-name { margin: 10px 0; font-size: 44px; }
+  .about-role, .about-footer, .work-footer { margin-top: 12px; }
+  .about-description { margin: 14px 0; line-height: 1.6; }
+  #work-title { margin-bottom: 10px; }
+  #work-description { min-height: 0; margin-bottom: 10px; }
+  .work-action:has([hidden]) { display: none; }
+}
