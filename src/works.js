@@ -5,7 +5,7 @@ export const workItems = [
     color: 0xa8cfff,
     category: 'WEB DESIGN / TEAM PROJECT',
     description: '動物保護団体のWebサイト制作プロジェクト。',
-    image: '/workImage/koharunosato.png',
+    image: import.meta.env.BASE_URL + 'workImage/koharunosato.png',
     url: '',
   },
   {
@@ -14,7 +14,7 @@ export const workItems = [
     color: 0x9ec1ff,
     category: 'WEB DESIGN / TEAM PROJECT',
     description: '学校紹介サイトのデザインと実装。',
-    image: '/workImage/sschool.png',
+    image: import.meta.env.BASE_URL + 'workImage/sschool.png',
     url: '',
   },
   {

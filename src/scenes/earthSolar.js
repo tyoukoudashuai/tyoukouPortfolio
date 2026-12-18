@@ -37,7 +37,7 @@ export function createEarthSolar(renderer, starField) {
   );
   firstViewTexture.colorSpace = THREE.SRGBColorSpace;
   // 加载图片
-  const skyReady = new THREE.ImageLoader().loadAsync('/universe.jpg').then(image => {
+  const skyReady = new THREE.ImageLoader().loadAsync(import.meta.env.BASE_URL + 'universe.jpg').then(image => {
 	  updateBackgroundGrade(image);
 	  scene.background = firstViewTexture;
 	  scene.backgroundIntensity =
@@ -128,7 +128,7 @@ export function createEarthSolar(renderer, starField) {
   // HDR 只服务于 ACT 01 的地球。
   let earthEnvironment = null;
   const hdrLoader = new HDRLoader();
-  const hdrReady = hdrLoader.loadAsync('/kloppenheim_02_puresky_2k.hdr').then(texture => {
+  const hdrReady = hdrLoader.loadAsync(import.meta.env.BASE_URL + 'kloppenheim_02_puresky_2k.hdr').then(texture => {
 	texture.mapping = THREE.EquirectangularReflectionMapping;
 	earthEnvironment = texture;
 	scene.environment = texture;
@@ -611,7 +611,7 @@ export function createEarthSolar(renderer, starField) {
   // 保存云层模型，供后面的动画循环使用
   const earthCloudMeshes = [];
   let earthModel;
-  const modelReady = new GLTFLoader().loadAsync('/earth2.glb').then(gltf => {
+  const modelReady = new GLTFLoader().loadAsync(import.meta.env.BASE_URL + 'earth2.glb').then(gltf => {
 	gltf.scene.traverse((child) => {
 	  if (!child.isMesh) return;
 	  // 地球本体

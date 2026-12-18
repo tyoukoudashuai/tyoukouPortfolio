@@ -482,7 +482,7 @@ export function createNeptune(renderer, seek, sky) {
     };
     material.needsUpdate = true;
   }
-  const ready = new GLTFLoader().loadAsync('/neptune.glb').then(gltf => {
+  const ready = new GLTFLoader().loadAsync(import.meta.env.BASE_URL + 'neptune.glb').then(gltf => {
     const model = gltf.scene;
     model.scale.multiplyScalar(0.1);
     model.traverse((child) => {

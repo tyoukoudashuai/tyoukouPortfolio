@@ -37,4 +37,10 @@ npm run dev
 
 `src/main.js` 统一滚动、渲染和切场。`src/camera/timeline.js` 负责进度映射和节点插值。`src/scenes/` 分开保存地球与太阳系、海王星、作品面板。两个原工程不参与新工程运行。
 
-执行 `npm test` 检查镜头、反向滚动和白场。执行 `npm run build` 生成 dist，用 `npm run preview` 本地验证。部署时使用站点根路径。
+执行 `npm test` 检查镜头、反向滚动和白场。执行 `npm run build` 生成 dist，用 `npm run preview` 在 `/tyoukouPortfolio/` 下验证。开发服务器仍使用根路径。
+
+## GitHub Pages
+
+在仓库 Settings → Pages 中将 Source 设为 GitHub Actions。推送到 `main` 后，工作流会构建并发布 `dist` 到 https://tyoukoudashuai.github.io/tyoukouPortfolio/ 。
+
+新增模型、HDR 或作品封面时，将文件放入 `public`，JS 中使用 `import.meta.env.BASE_URL + 'workImage/example.png'` 这样的路径，文件名大小写需与仓库一致。
