@@ -1,3 +1,8 @@
+import { firstViewConfig } from '../camera/cameraConfig.js'
+
+// 顶栏、仪表和太阳系同时进入航行阶段。
+const departure = 1 + firstViewConfig.solarFadeStart
+
 // 按 G 查看进度。AB 30% = 0.30，BC 30% = 1.30。区间均按镜头位置计算。
 // FV1 字标与轨道共用 cameraConfig.js 的 logoOpacity / logoFadeEnd。
 export const uiConfig = {
@@ -56,8 +61,9 @@ export const uiConfig = {
     chartWidth: '43vw',   // 右侧轨道示意图宽度
     chartX: '70%',        // 图版中心横坐标
     chartY: '47%',        // 图版中心纵坐标
-    formulas: true,       // 显示开普勒方程和观测残差
-    formulaSize: 'clamp(16px, 1.34vw, 28px)', // 公式字号
+    formulas: true,       // 是否显示图版四周的公式
+    formulaSize: 18,      // 公式字号，按 SVG 图版单位缩放
+    formulaStep: 0.021,   // 相邻两组公式出现的进度差，第一组随 trace 开始
     offset: 64,           // 两点最终间距，图版内部坐标，示意放大
     color: '#ff3343',     // 观测点颜色
   },
@@ -65,23 +71,29 @@ export const uiConfig = {
   inference: {
     arrive: 0.874,        // 红点沿弧线移动到新图版的进度
     enter: 0.860,         // 文字、天文图版闪现，沿用 tv 亮度序列
-    draw: [0.858, 0.927], // 从观测点向未知位置画出推算线
+    draw: [0.875, 0.933], // 从红点引出推算线，再展开未知行星轨道
     converge: 0.913,      // 两道定位圆环开始收拢，结束点为 data.lock
     leave: 0.964,         // 日文和编号开始闪退
-    clear: 1.035,         // BC 起步后，中央星芒完全消失
+    lockSize: 0.85,       // 轨道定位星芒的大小，保持原地且不发光
     label: 'ANOMALY  /  0000003', // 第三段编号
     text: 'そのずれが示していたのは\nまだ見ぬ惑星の引力だった', // 日文两行正文
     size: 'clamp(20px, 2vw, 40px)', // 桌面文字大小
     textY: '62%',         // 桌面文字中心高度
     chartY: '32%',        // 观测图版的中心高度
     width: 'min(48vw, 78vh)', // 图版宽度，限制超宽屏上的高度
-    semiMajor: 235,       // 椭圆半长轴
-    semiMinor: 94,        // 椭圆半短轴，越大越圆（不超过半长轴）
-    tilt: -16,            // 长轴角度，单位度，建议在 ±35° 内
-    bend: 0.39,           // 实线弯曲程度，0 为直线
-    radius: 73,           // 搜索圈收缩幅度，图版内部单位
+    semiMajor: 235,       // 天王星轨道半长轴
+    semiMinor: 76,        // 天王星轨道半短轴
+    tilt: -19,            // 天王星轨道倾角，单位度
+    phase: 54,            // 红点在轨道上的参数角，单位度
+    difference: 10,       // 空心计算点与观测点的参数角差，示意放大
+    unknown: {
+      semiMajor: 264,     // 推算轨道半长轴
+      semiMinor: 84,      // 推算轨道半短轴
+      tilt: 7,            // 与第一条轨道交错的角度
+      phase: -135,        // 待验证的位置，定位圈、推算线与星芒共用
+    },
+    radius: 31,           // 未知位置的搜索圈收缩幅度
     drift: 28,            // 红点转入图版时弧线的上抬幅度
-    mark: '∴',            // 定位圆左下方的推论符号
   },
   data: {
     left: '5vw',          // 观测记录距左边
@@ -90,7 +102,7 @@ export const uiConfig = {
     step: 0.012,          // 乱码和时间条跳动一步的滚动距离
     glyphs: '0123456789░▒█×', // 时间与坐标的乱码字符池
     resolve: 0.83,        // 数字从左到右开始锁定
-    lock: 1,              // AB → BC 的锁定点，同时显示对号
+    lock: 1,              // AB → BC 的锁定点，顶部灵感星芒闪亮
     // 1846 柏林观测记录，按原记录的角度和柏林平时显示
     // https://lettre-info-lte.obspm.fr/archives/70
     ra: '328° 19′ 16.0″', // 赤经
@@ -99,8 +111,17 @@ export const uiConfig = {
     time: '12:00:14.6',   // 原记录时间
   },
   phase: {
-    calculate: 0.60,      // 问号切换为原子图的进度
+    calculate: 0.65,      // 问号切换为原子图的进度
     turns: 1.25,          // 从计算开始到坐标锁定，原子图旋转的圈数
+    sparkStart: 0.978,  // 原子收拢、灵感星芒出现的 AB 进度
+    drop: 65,           // 灵感星芒下沉距离，56 个单位等于一个顶栏图标高度
+    sparkSize: 1,    // 灵感星芒稳定后的大小
+    bloom: 95,          // 星芒光晕半径，单位同 drop
+    settle: 0.72,       // 用停留段的前 72% 完成第二次闪亮，余下保持常亮
+    pulses: [0, 0.7, 0.52, 1.2, 1], // 从出现到稳定的亮度关键帧，随滚动插值
+    // pulses: [0 ,0.2 ,0.4 , 1], // 从出现到稳定的亮度关键帧，随滚动插值
+    departure,          // 与 cameraConfig 的太阳系显现进度同步
+    scopeSpan: 0.3,   // 从星芒收起到望远镜完全显现的滚动区间
     size: 'clamp(42px, 3.6vw, 62px)', // 顶部图标尺寸
     top: '6.5vh',         // 顶栏中心位置
   },
@@ -110,7 +131,7 @@ export const uiConfig = {
     bottom: '5vh',        // 底部留白
     tilt: -24,            // 内环初始倾斜角度
     swing: 46.69,            // 每段的倾角变化量，单位为度
-    sections: [0, 0.60, 1, 1.55, 3, 4, 5], // 六段的边界，最后一段在 About 开始时走满
+    sections: [0, 0.60, departure, 1.55, 3, 4, 5], // 六段的边界，最后一段在 About 开始时走满
   },
   hide: [1.80, 1.90],     // 白屏前整套 UI 退出区间
   reveal: [3.01, 3.10],   // 海王星到达时恢复顶部章节名的区间

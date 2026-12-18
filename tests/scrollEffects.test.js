@@ -1,6 +1,7 @@
+import { firstViewConfig, MOTION } from '../src/camera/cameraConfig.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { flicker, scramble, dialProgress } from '../src/ui/scrollEffects.js'
+import { phaseProgress, flicker, scramble, dialProgress } from '../src/ui/scrollEffects.js'
 import { uiConfig as cfg } from '../src/ui/uiConfig.js'
 
 test('入场的每一档由滚动位置决定，结束后常亮', () => {
@@ -25,4 +26,34 @@ test('回到同一位置重现原乱码，锁定后恢复全部观测值', () =>
 test('仪表在每个章节边界准确跨过一格', () => {
   const stops = cfg.dial.sections
   stops.forEach((p, i) => assert.equal(dialProgress(p, stops), i / (stops.length - 1)))
+})
+
+test('锁定后保留星芒，再切换到望远镜，起飞与太阳系淡入同步', () => {
+  const { phase, data } = cfg
+  const at = p => phaseProgress(p, phase, data.lock, false)
+  assert.equal(phase.departure, 1 + firstViewConfig.revealHold)
+  assert.equal(phase.departure, 1 + firstViewConfig.solarFadeStart)
+  assert.ok(Math.abs((1 - firstViewConfig.revealHold) * MOTION.BC.scroll - 9.75) < 1e-8)
+  assert.equal(at(.7).state, 'atom')
+  const peak = at(data.lock + (phase.departure - data.lock) * .5)
+  assert.equal(peak.state, 'insight')
+  assert.equal(peak.drop, phase.drop)
+  assert.ok(peak.strength > .9)
+  assert.equal(peak.atom + peak.scope, 0)
+  const voyage = at(phase.departure + .04)
+  assert.equal(voyage.state, 'telescope')
+  assert.equal(voyage.strength, 0)
+  assert.equal(voyage.scope, 1)
+  assert.deepEqual(at(data.lock + (phase.departure - data.lock) * .5), peak)
+})
+
+test('减少动态效果时灵感星保持原位，亮度平稳上升', () => {
+  const { phase, data } = cfg
+  let prev = 0
+  for (let p = phase.sparkStart; p < phase.departure; p += .001) {
+    const icon = phaseProgress(p, phase, data.lock, true)
+    assert.equal(icon.drop, 0)
+    assert.ok(icon.strength >= prev)
+    prev = icon.strength
+  }
 })

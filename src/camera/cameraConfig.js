@@ -1,12 +1,16 @@
 // 海王星作品 · 全片调参入口。开发时按 G 查看各段，Shift + 1～5 定位入场镜头。
 // 所有角度填「度」。仅 planetIdleSpeed 使用弧度/秒。
 // ── 01 先调滚动手感 ────────────────────────────────────────────
-// scroll 越大需要滚得越远。AB、BC 沿用原先总共 15 屏的 35% / 65%，单位是屏高。
+// scroll 越大需要滚得越远，AB、BC 单位为屏高。
 // 其余段为滚动像素。damping 越大跟手越紧，maxSpeed 为每秒最多走几段。
 // 正放、倒放共用同一行。每段独立，可以只改一段。
+const inspirationScreens = 0.60; // B 点星芒停留的额外屏数，0 表示直接出发
+const voyageScreens = 9.75;      // 太阳系原有航行长度，独立于停留段
+const hold = inspirationScreens / (inspirationScreens + voyageScreens);
+
 export const MOTION = {
   AB:      { scroll: 15, unit: 'screen', damping: 3, maxSpeed: 1.05 },
-  BC:      { scroll: 9.75, unit: 'screen', damping: 5, maxSpeed: 1.05 },
+  BC:      { scroll: voyageScreens + inspirationScreens, unit: 'screen', damping: 5, maxSpeed: 1.05 },
   white:   { scroll: 10, damping: 12, maxSpeed: 2 },
   arrival: { scroll: 5000, damping: 4, maxSpeed: 1.05 },
   work:    { scroll: 7000, damping: 5, maxSpeed: 1.05 },
@@ -22,8 +26,8 @@ export const WHITE = { fullAt: 0.001, clearFrom: 0.002 };
 export const firstViewConfig = {
   fov: 45, backgroundIntensity: 0.4, logoOpacity: 1,
   backgroundFadeEnd: 0.30, logoFadeEnd: 0.30, // AB 的前 30%、40%
-  solarFadeStart: 0, solarFadeEnd: 0.16,       // BC 的前 16%
-  revealHold: 0, // BC 起步前在 B 停留的比例，0 表示立即出发
+  solarFadeStart: hold, solarFadeEnd: hold + (1 - hold) * 0.16, // 保留起飞后 16% 的淡入
+  revealHold: hold, // B 点停留和太阳系显现共用上方的 inspirationScreens
   approachEase: 0.18 // BC 末端减速的比例。设成 0 即恢复原始等进度航行
 };
 

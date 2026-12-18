@@ -20,8 +20,9 @@ export function createDeviation(root, cfg, tv, handoffEnd) {
   get('.orbit-back').setAttribute('d', arc.upper)
   get('.orbit-front').setAttribute('d', arc.lower)
   const math = get('.study-math')
-  math.hidden = !cfg.formulas
-  math.style.fontSize = cfg.formulaSize
+  math.style.display = cfg.formulas ? '' : 'none'
+  math.style.setProperty('--formula-size', cfg.formulaSize + 'px')
+  const notes = [...math.children]
   get('.plate-index').textContent = cfg.label
   get('h2').textContent = cfg.text
   for (const key of ['left', 'top', 'size', 'chartWidth', 'chartX', 'chartY', 'color']) {
@@ -75,7 +76,9 @@ export function createDeviation(root, cfg, tv, handoffEnd) {
     const split = fade(p, cfg.split)
     const gap = cfg.offset * split
     const { predicted: {x, y}, observed: point, path } = geometry(trace, gap)
-    math.style.opacity = flicker(p, cfg.trace[0], tv, quiet)
+    if (cfg.formulas) notes.forEach((note, i) => {
+      note.style.opacity = flicker(p, cfg.trace[0] + i * cfg.formulaStep, tv, quiet)
+    })
     actual.setAttribute('d', path)
     predicted.setAttribute('cx', x)
     predicted.setAttribute('cy', y)

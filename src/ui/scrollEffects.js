@@ -36,3 +36,24 @@ export function dialProgress(p, stops) {
   const t = (p - stops[i - 1]) / (stops[i] - stops[i - 1])
   return (i - 1 + t) / (stops.length - 1)
 }
+
+// 顶栏灵感动画。用滚动位置在亮度关键帧间平滑插值，回滚时完全可逆。
+export function phaseProgress(p, cfg, lock, quiet) {
+  const rise = fade(p, [cfg.sparkStart, lock])
+  const exit = fade(p, [cfg.departure, cfg.departure + cfg.scopeSpan])
+  const state = p < cfg.calculate ? 'question' : p < cfg.sparkStart ? 'atom'
+    : p < cfg.departure ? 'insight' : 'telescope'
+  const atom = 1 - fade(rise, [0, .43])
+  const scope = fade(exit, [.25, 1])
+  const light = fade(rise, [.08, 1])
+  const keys = cfg.pulses
+  const settledAt = lock + (cfg.departure - lock) * cfg.settle
+  const index = clamp((p - cfg.sparkStart) / (settledAt - cfg.sparkStart)) * (keys.length - 1)
+  const i = Math.floor(index)
+  const mix = fade(index, [i, i + 1])
+  const pulse = quiet ? light : keys[i] + ((keys[i + 1] ?? keys[i]) - keys[i]) * mix
+  const strength = pulse * (1 - fade(exit, [0, .79]))
+  const drop = quiet ? 0 : cfg.drop * light * (1 - exit)
+  const size = cfg.sparkSize * (.28 + .9 * strength)
+  return { state, atom, scope, strength, drop, size }
+}

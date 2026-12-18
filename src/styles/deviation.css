@@ -190,42 +190,30 @@
   }
 }
 
-
-/* 左侧手稿公式，符号用斜体，函数名与下标使用正体 */
-.study-math {
-  display: flex;
-  align-items: baseline;
-  gap: 1.4em;
-  margin-top: 1.6em;
-  color: #ccd9ee;
-  font: italic 18px/1.2 "Cambria Math", "Times New Roman", serif;
-  letter-spacing: .045em;
+/* 图版旁的演算笔记。文字正排，辅助线比轨道更淡。 */
+.study-math text {
+  font: normal var(--formula-size) "Cambria Math", "Times New Roman", serif;
+  letter-spacing: .025em;
+  fill: #becde7;
+  stroke-width: 4;
 }
 
-.study-math span + span {
-  border-left: 1px solid #b6ceea66;
-  padding-left: 1.4em;
+.study-math path {
+  stroke-width: .85;
+  stroke-opacity: .45;
 }
 
-.study-math em,
-.study-math sub {
-  font-style: normal;
+.study-math .index {
+  font-size: .66em;
+  baseline-shift: sub;
 }
 
-.study-math sub {
-  font-size: .65em;
-  letter-spacing: .02em;
+.residual-note text {
+  fill: #f0f5ff;
 }
 
-@media (orientation: portrait) {
-  .study-math {
-    justify-content: center;
-    margin-top: .85em;
-  }
-}
-
-@media (max-height: 550px) {
-  .study-math {
-    margin-top: .5em;
+@media (max-width: 900px) {
+  .study-math text {
+    font-size: calc(var(--formula-size) * 1.12);
   }
 }

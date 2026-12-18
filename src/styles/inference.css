@@ -16,32 +16,46 @@
   stroke-width: 1;
 }
 
-.inference-lines ellipse {
-  stroke-width: 1.6;
-  stroke-opacity: .65;
+.orbit-ink {
+  stroke: url(#orbit-silver);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* 让相交的后方弧线在前景两侧各留约 3 个单位的间隙。 */
+.orbit-gap {
+  stroke: #000;
+  stroke-width: 7;
+  stroke-linecap: butt;
+}
+
+.solar-center {
+  stroke-opacity: .48;
 }
 
 .projection {
-  stroke-width: 1.5;
+  stroke-width: 1.2;
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+  stroke-opacity: .8;
+}
+
+.deviation-mark text {
+  font: 16px "Cambria Math", "Times New Roman", serif;
+  fill: #dce8ff;
+  letter-spacing: .025em;
+  stroke: #000;
+  stroke-width: 4;
+  paint-order: stroke fill;
 }
 
 .graduations {
-  stroke-width: 5;
-  stroke-opacity: .65;
-}
-
-.therefore {
-  fill: #d1def6;
-  stroke: none;
-  font: italic 20px Georgia, serif;
+  stroke-width: 4;
+  stroke-opacity: .7;
 }
 
 .relay {
   stroke: none;
-}
-
-.sighting {
-  filter: drop-shadow(0 0 7px #b5d8ff);
 }
 
 /* 文字独立定位，方便和下一幕接力。 */

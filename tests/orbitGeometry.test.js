@@ -28,20 +28,31 @@ test('计算点走下半椭圆，观测点与实线端点一致', () => {
   }
 })
 
-test('调节椭圆或曲率后，实线仍经过左右长轴端点及中心', () => {
-  for (const cfg of [uiConfig.inference, { semiMajor: 210, semiMinor: 115, tilt: -33, bend: .22 }]) {
-    const { left, right, curve, diameter } = inferenceGeometry(cfg)
-    assert.deepEqual(numbers(diameter), [right.x, right.y, left.x, left.y])
-    const p = numbers(curve)
-    for (const {x, y} of [left, { x: 0, y: 0 }, right]) {
-      const [u, v] = localPoint(x, y, cfg.tilt)
-      near(v, 0)
-      near(Math.abs(u), x === 0 ? 0 : cfg.semiMajor)
-      const t = (x - p[0]) / (p[6] - p[0])
-      const s = 1 - t
-      const at = i => s**3*p[i] + 3*s*s*t*p[i+2] + 3*s*t*t*p[i+4] + t**3*p[i+6]
-      near(at(0), x)
-      near(at(1), y)
+function checkOrbit({x, y}, cfg) {
+  const [u, v] = localPoint(x, y, cfg.tilt)
+  near((u / cfg.semiMajor) ** 2 + (v / cfg.semiMinor) ** 2, 1)
+}
+
+test('两条椭圆各自闭合，计算点、观测点和未知位置落在相应的轨道上', () => {
+  const base = uiConfig.inference
+  const variant = {
+    ...base, semiMajor: 210, semiMinor: 115, tilt: -33, phase: 117,
+    unknown: { semiMajor: 266, semiMinor: 60, tilt: 12, phase: -38 },
+  }
+  for (const cfg of [base, variant]) {
+    const { known, unknown, predicted } = inferenceGeometry(cfg)
+    checkOrbit(predicted, cfg)
+    for (const [orbit, settings] of [[known, cfg], [unknown, cfg.unknown]]) {
+      const { x, y } = orbit.point
+      checkOrbit(orbit.point, settings)
+      const [front, back] = [numbers(orbit.near), numbers(orbit.far)]
+      assert.notEqual(front[6], back[6])
+      for (const arc of [front, back]) {
+        assert.deepEqual(arc.slice(0, 2), [x, y])
+        checkOrbit({ x: arc[7], y: arc[8] }, settings)
+        near(arc.at(-2), -x)
+        near(arc.at(-1), -y)
+      }
     }
   }
 })

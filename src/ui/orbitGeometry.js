@@ -46,21 +46,27 @@ export function geometry(t, gap) {
   return { predicted, observed, path }
 }
 
-// 第三幕：长轴两端同时是实线、椭圆和测量直径的交点。
-// 单一三次函数穿过两端与原点，整条线连续，避免分段曲线接缝。
-export function inferenceGeometry({ semiMajor, semiMinor, tilt, bend }) {
+// 第三幕：从标记位置向两个方向各画半圈，两个半弧共用起点和终点。
+// 每段只跨 90°，调倾角或参数角不会产生直径反解误差。
+function orbitHalves({ semiMajor, semiMinor, tilt, phase }) {
   const shape = ellipse(semiMajor, semiMinor, tilt)
-  const right = shape.at(0)
-  const left = { x: -right.x, y: -right.y }
-  const extent = right.x * 1.42
-  const slope = right.y / right.x - bend
-  const cubic = bend / (right.x * right.x)
-  const endY = extent * (slope + cubic * extent * extent)
-  const handleY = 2 * extent * (slope + 3 * cubic * extent * extent) / 3 - endY
-  return {
-    left, right,
-    diameter: 'M' + coord(right) + ' L' + coord(left),
-    curve: 'M' + (-extent) + ' ' + (-endY) + ' C' + (-extent/3) + ' ' + handleY +
-      ' ' + (extent/3) + ' ' + (-handleY) + ' ' + extent + ' ' + endY,
+  const t = phase * Math.PI / 180
+  const point = shape.at(t)
+  const opposite = shape.at(t + Math.PI)
+  function half(direction) {
+    const middle = shape.at(t + direction * Math.PI / 2)
+    const sweep = direction > 0 ? '1 ' : '0 '
+    const arc = ' A' + semiMajor + ' ' + semiMinor + ' ' + tilt + ' 0 ' + sweep
+    return 'M' + coord(point) + arc + coord(middle) + arc + coord(opposite)
   }
+  const front = Math.cos(t) >= 0 ? 1 : -1
+  return { point, near: half(front), far: half(-front) }
+}
+
+export function inferenceGeometry(cfg) {
+  const known = orbitHalves(cfg)
+  const unknown = orbitHalves(cfg.unknown)
+  const predicted = ellipse(cfg.semiMajor, cfg.semiMinor, cfg.tilt)
+    .at((cfg.phase + cfg.difference) * Math.PI / 180)
+  return { known, unknown, predicted }
 }

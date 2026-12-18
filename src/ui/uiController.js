@@ -2,7 +2,7 @@ import { createInference } from './inference.js'
 import { createDeviation } from './deviation.js'
 import { uiConfig as cfg } from './uiConfig.js'
 import { createOrbit } from './orbit.js'
-import { clamp, fade, flicker, noise, scramble, dialProgress } from './scrollEffects.js'
+import { clamp, fade, flicker, noise, scramble, dialProgress, phaseProgress } from './scrollEffects.js'
 import '../styles/ui.css'
 import '../styles/activation.css'
 
@@ -73,6 +73,10 @@ export function createUI() {
   const act = get('#act-name')
   const phaseIcon = get('.phase')
   const atom = get('.atom')
+  const frameRing = get('.phase-frame')
+  const insight = get('.insight')
+  const telescope = get('.telescope')
+  get('.insight-halo').setAttribute('r', cfg.phase.bloom)
   const dial = get('.instrument')
   const readings = get('.readings')
   const art = document.querySelector("#first-view-art")
@@ -126,7 +130,7 @@ export function createUI() {
 
     const light = start => flicker(p, start, tv, quiet)
     header.style.opacity = light(tv.header)
-    const chapter = p < 1 ? '01 — EARTH' : p < 3 ? '02 — VOYAGE' : p < 5 ? '03 — NEPTUNE' : '04 — IDENTITY'
+    const chapter = p < phase.departure ? '01 — EARTH' : p < 3 ? '02 — VOYAGE' : p < 5 ? '03 — NEPTUNE' : '04 — IDENTITY'
     if (act.textContent !== 'ACT ' + chapter) act.textContent = 'ACT ' + chapter
     const later = p >= 2
     phaseIcon.style.display = later ? 'none' : ''
@@ -142,11 +146,17 @@ export function createUI() {
       return
     }
 
-    // 状态图标只在计算阶段转动。锁定后显示对号，探索图标待定。
-    const state = p >= data.lock ? 'verified' : p >= phase.calculate ? 'atom' : 'question'
-    if (phaseIcon.dataset.state !== state) phaseIcon.dataset.state = state
+    // 轨道左上的锁定星独立留在原位，顶部原子收拢后单独闪出灵感星。
+    const icon = phaseProgress(p, phase, data.lock, quiet)
+    if (phaseIcon.dataset.state !== icon.state) phaseIcon.dataset.state = icon.state
     const rotation = clamp((p - phase.calculate) / (data.lock - phase.calculate))
-    atom.setAttribute('transform', 'rotate(' + (quiet ? 0 : rotation * phase.turns * 360) + ')')
+    atom.setAttribute('transform', 'rotate(' + (quiet ? 0 : rotation * phase.turns * 360) + ') scale(' + icon.atom + ')')
+    atom.style.opacity = icon.atom
+    frameRing.style.opacity = Math.max(icon.atom, icon.scope)
+    insight.style.opacity = Math.min(1, icon.strength * 1.3)
+    insight.setAttribute('transform', 'translate(0 ' + icon.drop + ') scale(' + icon.size + ')')
+    telescope.style.opacity = icon.scope
+    telescope.setAttribute('transform', 'scale(' + (.68 + .32 * icon.scope) + ')')
     dial.style.opacity = light(tv.dial)
     turnDial(p)
 

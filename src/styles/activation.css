@@ -69,9 +69,18 @@
 }
 
 .phase:not([data-state="question"]) .question,
-.phase:not([data-state="atom"]) .atom,
-.phase:not([data-state="verified"]) .verified {
+.phase[data-state="question"] .atom,
+.phase[data-state="question"] .insight,
+.phase[data-state="question"] .telescope {
   display: none;
+}
+
+.phase .telescope {
+  stroke-width: 1.35;
+}
+
+.phase .insight {
+  filter: drop-shadow(0 0 5px #dceaff);
 }
 
 /* 黑白竖条在两侧各自抽样，不带字符 */

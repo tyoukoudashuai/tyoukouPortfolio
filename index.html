@@ -65,8 +65,19 @@
       <header class="observatory">
         <span>PORTFOLIO <b>/ 2027</b></span>
         <svg class="phase" viewBox="-28 -28 56 56" aria-hidden="true">
-          <circle r="22" stroke-opacity=".32" stroke-dasharray="27 7.558"/>
-          <path d="M-27 0h9 M27 0h-9 M0 -26v7 M0 26v-7"/>
+          <defs>
+            <radialGradient id="insight-light">
+              <stop stop-color="#fff" stop-opacity=".98"/>
+              <stop offset=".1" stop-color="#ebf6ff" stop-opacity=".74"/>
+              <stop offset=".27" stop-color="#c8dfff" stop-opacity=".31"/>
+              <stop offset=".58" stop-color="#98bbff" stop-opacity=".075"/>
+              <stop offset="1" stop-color="#84aeff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g class="phase-frame">
+            <circle r="22" stroke-opacity=".32" stroke-dasharray="27 7.558"/>
+            <path d="M-27 0h9 M27 0h-9 M0 -26v7 M0 26v-7"/>
+          </g>
           <text class="question" text-anchor="middle" y="9">¿</text>
           <g class="atom">
             <ellipse rx="16" ry="5.6"/>
@@ -74,7 +85,19 @@
             <ellipse rx="16" ry="5.6" transform="rotate(120)"/>
             <circle r="2" fill="currentColor"/>
           </g>
-          <path class="verified" d="M-10 0L-3 7L11 -8" stroke-width="1.8"/>
+          <g class="insight" stroke="none" fill="white">
+            <circle class="insight-halo" fill="url(#insight-light)"/>
+            <use href="#spark"/>
+          </g>
+          <!-- 折射式望远镜：物镜、伸缩镜筒、目镜及三脚架 -->
+          <g class="telescope" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="translate(0 -4) rotate(-25)">
+              <path d="M-4 -3.5H12V3.5H-4Z M-4 -2H-12V2H-4 M-12 0H-16 M-16 -1.7V1.7"/>
+              <path d="M12 -4.5H15V4.5H12Z M8 -3.5V3.5"/>
+            </g>
+            <circle cy="1" r="1.7" fill="currentColor"/>
+            <path d="M0 2L-8 14 M0 2V16 M0 2L8 14 M-5 10H5"/>
+          </g>
         </svg>
         <span id="act-name"></span>
       </header>
@@ -93,11 +116,6 @@
         <div class="deviation-copy">
           <div class="plate-index"></div>
           <h2></h2>
-          <!-- 开普勒方程（弧度）与黄经残差 O−C -->
-          <div class="study-math">
-            <span>M = E − e <em>sin</em> E</span>
-            <span>Δλ = λ<sub>obs</sub> − λ<sub>calc</sub></span>
-          </div>
         </div>
         <svg class="orbit-study" viewBox="0 0 600 390" aria-hidden="true">
           <defs>
@@ -108,6 +126,28 @@
               <stop offset="1" stop-color="#c6d9ff" stop-opacity="0"/>
             </linearGradient>
           </defs>
+          <!-- 天文手稿：时间 → 半径 → 轨道平面坐标 → 观测残差。图版坐标统一缩放。 -->
+          <g class="study-math">
+            <g transform="translate(14 53)">
+              <text>M = n (t − τ)</text>
+              <text x="12" y="29">M = E − e sin E</text>
+              <path d="M10 40H134l18 17"/>
+            </g>
+            <g transform="translate(367 4)">
+              <text>r = a (1 − e cos E)</text>
+              <path d="M-16 19l12 -10h45"/>
+            </g>
+            <g transform="translate(4 328)">
+              <text>x = a (cos E − e)</text>
+              <text x="14" y="28">y = b sin E</text>
+              <path d="M-7 -16h-6v51h6 M155 -16h6v51h-6"/>
+            </g>
+            <g class="residual-note" transform="translate(421 310)">
+              <path d="M-13 -32l14 9h46"/>
+              <text>Δλ = λ<tspan class="index">obs</tspan> − λ<tspan class="index">calc</tspan></text>
+              <text x="25" y="29">Δλ ≠ 0</text>
+            </g>
+          </g>
           <!-- 星图底稿 -->
           <g class="construction">
             <circle cx="287" cy="196" r="153"/>
@@ -135,34 +175,49 @@
       <section id="inference" hidden lang="ja">
         <svg class="inference-plate" viewBox="-300 -145 600 290" aria-hidden="true">
           <defs>
-            <linearGradient id="inference-ink">
-              <stop stop-color="#c2d8ff" stop-opacity="0"/>
-              <stop offset=".27" stop-color="#dbe7ff" stop-opacity=".85"/>
-              <stop offset=".78" stop-color="#eff6ff" stop-opacity=".95"/>
-              <stop offset="1" stop-color="#d1dfff" stop-opacity="0"/>
+            <linearGradient id="orbit-silver" gradientUnits="userSpaceOnUse" x1="42" y1="-115" x2="-36" y2="109">
+              <stop stop-color="#e1e9ff" stop-opacity=".82"/>
+              <stop offset=".26" stop-color="#acbedf" stop-opacity=".44"/>
+              <stop offset=".53" stop-color="#e3ecff" stop-opacity=".75"/>
+              <stop offset=".85" stop-color="#fff"/>
+              <stop offset="1" stop-color="#c3d7ff" stop-opacity=".66"/>
             </linearGradient>
           </defs>
           <g class="inference-lines">
-            <!-- 经过红点的观测弧，细虚线为辅助轨道 -->
-            <path class="inference-curve" stroke="url(#inference-ink)"/>
-            <ellipse class="inference-ellipse" stroke-dasharray="1 6" stroke-linecap="round"/>
-            <path stroke="url(#inference-ink)" d="M-375 0H375" opacity=".5"/>
-            <path d="M0 -127V127" opacity=".5"/>
-            <path class="projection" pathLength="1"/>
+            <!-- 后半弧先画，前半弧在交点留出细缝。虚线从天王星引向待验证的位置。 -->
+            <path class="orbit-ink inferred-far" pathLength="1"/>
+            <g class="orbit-gap">
+              <use href="#known-far"/>
+              <use href="#known-near"/>
+            </g>
+            <g class="orbit-ink">
+              <path id="known-far"/>
+              <path id="known-near"/>
+            </g>
+            <g class="solar-center">
+              <path d="M-33 0H33 M0 -33V33"/>
+              <circle r="20" stroke-dasharray="1 5"/>
+              <circle r="12" fill="white" stroke="none"/>
+            </g>
+            <use class="orbit-gap inferred-cover" href="#inferred-near"/>
+            <use class="orbit-ink inferred-near" href="#inferred-near"/>
+            <defs>
+              <path id="inferred-near" pathLength="1"/>
+            </defs>
+            <path class="projection"/>
+            <g class="deviation-mark">
+              <circle r="5.5" fill="#030815"/>
+              <text x="-12" y="24">Δλ</text>
+            </g>
             <g class="search-field">
               <circle class="locator"/>
-              <circle class="graduations" pathLength="96" stroke-dasharray=".22 .78"/>
+              <circle class="graduations" pathLength="64" stroke-dasharray=".18 .82"/>
               <path class="sights"/>
-              <text class="therefore"></text>
-            </g>
-            <g class="opposite">
-              <circle r="5.5" fill="#030815"/>
-              <path d="M-12 0h24 M0 -12v24" opacity=".7"/>
+              <circle r="5" fill="#040817"/>
             </g>
           </g>
           <circle class="relay" r="5.5"/>
           <g class="sighting">
-            <circle r="8" fill="#020716"/>
             <use href="#spark" transform="scale(.63 .53)" stroke="none" fill="white"/>
           </g>
         </svg>
