@@ -921,7 +921,7 @@ export function createEarthSolar(renderer, starField) {
   const solarNeptuneWorld = planets[7].mesh.getWorldPosition(new THREE.Vector3());
   const {points, routes} = earthPath(solarNeptuneWorld, cameraForward, solarSystemRoot.quaternion);
   const cameraController = createCameraController(camera, points, routes);
-  const logo = document.getElementById('firstViewLogo');
+  const logo = document.getElementById('first-view-art');
   const { smoothstep, clamp } = THREE.MathUtils;
   const cfg = firstViewConfig;
 

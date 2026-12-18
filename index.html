@@ -9,21 +9,192 @@
   <body>
     <div id="app"></div>
 
-    <img id="firstViewLogo" src="/アセット 7.svg" alt="Neptune">
+    <!-- FV1 · 轨道和字标由同一个父层控制透明度 -->
+    <div id="first-view-art">
+      <svg id="missing-orbit" viewBox="206 164 1635 582" aria-hidden="true" hidden>
+        <defs>
+          <linearGradient id="silver">
+            <stop stop-color="#dce6ff" stop-opacity=".67"/>
+            <stop offset=".12" stop-color="#fafaff" stop-opacity=".89"/>
+            <stop offset=".48" stop-color="#dce6ff" stop-opacity=".47"/>
+            <stop offset=".90" stop-color="#fafaff" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#dce6ff" stop-opacity=".62"/>
+          </linearGradient>
+          <linearGradient id="far-silver">
+            <stop stop-color="#e3edff" stop-opacity=".08"/>
+            <stop offset=".48" stop-color="#fff" stop-opacity=".94"/>
+            <stop offset=".80" stop-color="#dce6ff" stop-opacity=".50"/>
+            <stop offset="1" stop-color="#dce6ff" stop-opacity=".04"/>
+          </linearGradient>
+          <!-- 上方虚线按垂直方向渐隐，让右侧回弯保持可见 -->
+          <linearGradient id="dotted-silver" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#eef4ff" stop-opacity=".86"/>
+            <stop offset=".66" stop-color="#ccd9ee" stop-opacity=".67"/>
+            <stop offset="1" stop-color="#dae6ff" stop-opacity="0"/>
+          </linearGradient>
+          <!-- 星芒保留尖端长度，收窄中心 -->
+          <path id="spark" d="M0 -76 C1 -3 1.5 -1.5 47 0 C1.5 1.5 1 3 0 76 C-1 3 -1.5 1.5 -47 0 C-1.5 -1.5 -1 -3 0 -76"/>
+        </defs>
+        <g class="arcs">
+          <path id="upper-orbit" class="solid" d="M451 464 Q691 320 910 276 C1012 257 1120 247 1214 261 Q1328 279 1302 350"/>
+          <path id="upper-dots" class="estimate" d="M956 260 C1118 186 1361 154 1412 251 C1449 321 1386 392 1302 444"/>
+          <path class="estimate" d="M1329 587 Q1493 548 1578 516"/>
+          <path class="solid" id="anomaly-track" d="M451 464 C397 500 358 537 364 565 C370 594 431 599 505 592 C652 575 827 514 990 456 C1098 417 1196 384 1295 365 C1416 337 1544 316 1641 310 C1738 306 1829 314 1830 369 C1831 398 1802 428 1766 454"/>
+          <path class="solid" id="tail-orbit" d="M1604 509 Q1702 473 1804 424" opacity=".86"/>
+        </g>
+        <g transform="translate(910 276) "><use href="#spark"/></g>
+        <g id="spark-b" transform="translate(1402 517) scale(.47 .42)"><use href="#spark"/></g>
+        <circle id="orbit-mark" cx="1214" cy="261" r="7.0"/>
+        <!-- <circle cx="505" cy="592" r="5.8"/> -->
+        <circle id="anomaly"/>
+      </svg>
+      <img id="firstViewLogo" src="/アセット 7.svg" alt="Neptune">
+    </div>
     <div id="voyage-ui" hidden>
-      <header>
-        <span><i></i>PORTFOLIO <b>/ 2027</b></span>
-        <img src="/eye.webp" alt="" draggable="false">
-        <span><em id="act-name"></em><i></i></span>
+      <!-- FV1 · 仅指引，沿用原有首屏呼吸 -->
+      <div class="guide">
+        <svg viewBox="0 0 24 44" aria-hidden="true"><path d="M12 0V42 M2 32L12 42" fill="none" stroke="currentColor"/></svg>
+        SCROLL TO EXPLORE
+      </div>
+
+      <!-- FV2 · 两侧信号只包含黑白条纹 -->
+      <div class="noise noise-left" aria-hidden="true"></div>
+      <div class="noise noise-right" aria-hidden="true"></div>
+
+      <!-- 顶部状态与章节 -->
+      <header class="observatory">
+        <span>PORTFOLIO <b>/ 2027</b></span>
+        <svg class="phase" viewBox="-28 -28 56 56" aria-hidden="true">
+          <circle r="22" stroke-opacity=".32" stroke-dasharray="27 7.558"/>
+          <path d="M-27 0h9 M27 0h-9 M0 -26v7 M0 26v-7"/>
+          <text class="question" text-anchor="middle" y="9">¿</text>
+          <g class="atom">
+            <ellipse rx="16" ry="5.6"/>
+            <ellipse rx="16" ry="5.6" transform="rotate(60)"/>
+            <ellipse rx="16" ry="5.6" transform="rotate(120)"/>
+            <circle r="2" fill="currentColor"/>
+          </g>
+          <path class="verified" d="M-10 0L-3 7L11 -8" stroke-width="1.8"/>
+        </svg>
+        <span id="act-name"></span>
       </header>
-      <footer>
-        <div class="route"><em id="act-count"></em><div class="segments"></div></div>
-        <div class="guide">
-          <svg viewBox="0 0 24 44" aria-hidden="true"><path d="M12 0V42 M2 32L12 42L22 32" fill="none" stroke="currentColor"/></svg>
-          SCROLL TO EXPLORE
+
+      <!-- 独立信号行与第一段文字 -->
+      <section class="prologue" lang="ja">
+        <div class="signal" aria-hidden="true"></div>
+        <h1></h1>
+      </section>
+
+      <!-- FV2-2/3 · 轨道偏差示意。几何画面与正文分层，避免文字随图缩放。 -->
+      <section id="deviation" hidden lang="ja">
+        <div class="interference" aria-hidden="true"></div>
+        <div class="ruler west" aria-hidden="true"></div>
+        <div class="ruler east" aria-hidden="true"></div>
+        <div class="deviation-copy">
+          <div class="plate-index"></div>
+          <h2></h2>
+          <!-- 开普勒方程（弧度）与黄经残差 O−C -->
+          <div class="study-math">
+            <span>M = E − e <em>sin</em> E</span>
+            <span>Δλ = λ<sub>obs</sub> − λ<sub>calc</sub></span>
+          </div>
         </div>
-        <div class="signature">ZHANG HAO</div>
-      </footer>
+        <svg class="orbit-study" viewBox="0 0 600 390" aria-hidden="true">
+          <defs>
+            <linearGradient id="study-ink">
+              <stop stop-color="#c6d9ff" stop-opacity="0"/>
+              <stop offset=".25" stop-color="#dce6ff" stop-opacity=".75"/>
+              <stop offset=".7" stop-color="#fff"/>
+              <stop offset="1" stop-color="#c6d9ff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- 星图底稿 -->
+          <g class="construction">
+            <circle cx="287" cy="196" r="153"/>
+            <circle cx="287" cy="196" r="161" stroke-dasharray="1 6"/>
+            <path d="M287 14V378 M45 196H540"/>
+            <path d="M279 43H295 M279 349H295 M134 188V204 M440 188V204"/>
+            <path class="orbit-back"/>
+          </g>
+          <path class="study-star" transform="translate(287 196)"
+                d="M0 -22Q1 -1 17 0Q1 1 0 22Q-1 1 -17 0Q-1 -1 0 -22"/>
+          <path class="orbit-front" stroke="url(#study-ink)" stroke-dasharray="4 5"/>
+          <path class="actual-path"/>
+          <g class="separation">
+            <path class="bracket"/>
+            <text class="delta">Δ</text>
+            <text class="predicted-label">計算位置</text>
+            <text class="actual-label">観測位置</text>
+          </g>
+          <circle class="predicted" r="5.5"/>
+          <circle class="observed" r="5.5"/>
+        </svg>
+      </section>
+
+      <!-- FV2-3/3 · 红点延续上幕的观测位置。推算线收束到未见的引力源。 -->
+      <section id="inference" hidden lang="ja">
+        <svg class="inference-plate" viewBox="-300 -145 600 290" aria-hidden="true">
+          <defs>
+            <linearGradient id="inference-ink">
+              <stop stop-color="#c2d8ff" stop-opacity="0"/>
+              <stop offset=".27" stop-color="#dbe7ff" stop-opacity=".85"/>
+              <stop offset=".78" stop-color="#eff6ff" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#d1dfff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g class="inference-lines">
+            <!-- 经过红点的观测弧，细虚线为辅助轨道 -->
+            <path class="inference-curve" stroke="url(#inference-ink)"/>
+            <ellipse class="inference-ellipse" stroke-dasharray="1 6" stroke-linecap="round"/>
+            <path stroke="url(#inference-ink)" d="M-375 0H375" opacity=".5"/>
+            <path d="M0 -127V127" opacity=".5"/>
+            <path class="projection" pathLength="1"/>
+            <g class="search-field">
+              <circle class="locator"/>
+              <circle class="graduations" pathLength="96" stroke-dasharray=".22 .78"/>
+              <path class="sights"/>
+              <text class="therefore"></text>
+            </g>
+            <g class="opposite">
+              <circle r="5.5" fill="#030815"/>
+              <path d="M-12 0h24 M0 -12v24" opacity=".7"/>
+            </g>
+          </g>
+          <circle class="relay" r="5.5"/>
+          <g class="sighting">
+            <circle r="8" fill="#020716"/>
+            <use href="#spark" transform="scale(.63 .53)" stroke="none" fill="white"/>
+          </g>
+        </svg>
+        <div class="inference-copy">
+          <div class="signal"></div>
+          <h2></h2>
+        </div>
+      </section>
+
+      <!-- 左侧观测记录。读数与时间条共用一个滚动采样点 -->
+      <section class="readings" aria-label="观测数据">
+        <div class="plate-title">OBSERVATION <i></i> 01</div>
+        <div class="record"><i>α</i><span id="ra"></span></div>
+        <div class="record"><i>δ</i><span id="dec"></span></div>
+        <div class="time-scale" aria-hidden="true"><b></b></div>
+        <div class="epoch"><span id="date"></span><span id="time"></span></div>
+      </section>
+
+      <!-- 右下 · 六段航程、倾斜星环与水平基准 -->
+      <svg class="instrument" viewBox="-68 -68 136 136" role="img" aria-label="航程仪">
+        <g class="divisions"></g>
+        <circle r="46" stroke-opacity=".29"/>
+        <circle r="39" stroke-dasharray="1 4.105" stroke-opacity=".62"/>
+        <path d="M-67 0H-14 M14 0H67 M0 -31V-10 M0 10V31" stroke-opacity=".6"/>
+        <g class="attitude">
+          <ellipse rx="59" ry="16"/>
+          <path d="M-42 0H-5 M5 0H42"/>
+          <circle cx="59" r="2.5" fill="currentColor"/>
+        </g>
+        <path d="M0 -9Q0 0 8 0Q0 0 0 9Q0 0 -8 0Q0 0 0 -9" fill="currentColor"/>
+        <g class="needle"><path d="M0 -62V-44"/><path d="M-3 -61H3L0 -56Z" fill="currentColor"/></g>
+      </svg>
     </div>
     <div id="white" aria-hidden="true"></div>
     <div id="scroll-track" aria-hidden="true"></div>
@@ -156,5 +327,8 @@
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
+
+
+
 
 

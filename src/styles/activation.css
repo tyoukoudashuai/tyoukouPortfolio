@@ -1,0 +1,284 @@
+/* FV2 · 固定屏幕层。所有闪烁与运动均由 uiController 按镜头进度设置。 */
+#voyage-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  user-select: none;
+  color: #edf2ff;
+  font: clamp(11px, .82vw, 17px)/1.25 "Times New Roman", serif;
+  letter-spacing: .32em;
+  text-shadow: 0 1px 5px #02061d, 0 0 12px #071127;
+  white-space: nowrap;
+}
+
+#voyage-ui [hidden] {
+  display: none;
+}
+
+/* 顶部 · 短线和中央观测标记 */
+.observatory {
+  position: absolute;
+  top: max(32px, var(--phase-top));
+  left: 4vw;
+  right: 4vw;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1.6vw;
+}
+
+.observatory span {
+  display: flex;
+  flex: 1;
+  gap: 1.4vw;
+  align-items: center;
+}
+
+.observatory b {
+  font-weight: normal;
+}
+
+.observatory span::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c6d9f877, #c6d9f82d);
+}
+
+.observatory span:last-child::after {
+  order: -1;
+  transform: rotate(180deg);
+}
+
+.phase,
+.instrument {
+  width: var(--phase-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  overflow: visible;
+  filter: drop-shadow(0 1px 3px #020816);
+}
+
+.phase .question {
+  fill: currentColor;
+  stroke: none;
+  font: italic 28px Georgia, serif;
+  letter-spacing: 0;
+}
+
+.phase:not([data-state="question"]) .question,
+.phase:not([data-state="atom"]) .atom,
+.phase:not([data-state="verified"]) .verified {
+  display: none;
+}
+
+/* 黑白竖条在两侧各自抽样，不带字符 */
+.noise {
+  position: absolute;
+  top: 15%;
+  height: 70%;
+  width: 1px;
+}
+
+.noise-left {
+  left: var(--stripe-inset);
+}
+
+.noise-right {
+  right: var(--stripe-inset);
+  transform: scaleX(-1);
+}
+
+.noise i {
+  position: absolute;
+  background: linear-gradient(white 0 68%, #000 68% 86%, white 86%);
+  box-shadow: 2px 0 black;
+}
+
+/* 中央 · 异常短码恢复成章题 */
+.prologue {
+  position: absolute;
+  top: var(--text-y);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.signal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  color: #c5d7f1;
+  font: 11px/1.4 Consolas, monospace;
+  letter-spacing: .28em;
+  white-space: pre;
+}
+
+.signal::before,
+.signal::after {
+  content: "";
+  width: 3.8em;
+  margin: 0 1.5em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d8e5ffac);
+}
+
+.signal::after {
+  transform: rotate(180deg);
+}
+
+.prologue h1 {
+  margin: .85em 0 0;
+  font: 400 var(--text-size)/1.85 "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
+  letter-spacing: .12em;
+  white-space: pre;
+}
+
+/* 观测记录 · 参考星表排版，坐标与时间共用左边缘 */
+.readings {
+  position: absolute;
+  left: var(--data-x);
+  top: var(--data-y);
+  width: var(--data-width);
+  transform: translateY(-50%);
+  font: clamp(12px, .87vw, 16px)/1.6 Consolas, monospace;
+  letter-spacing: .1em;
+}
+
+.plate-title,
+.epoch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.plate-title {
+  font: 11px Georgia, serif;
+  letter-spacing: 0.23em;
+  /* margin-bottom: 1.25em; */
+}
+
+.plate-title i {
+  flex: 1;
+  height: 1px;
+  margin: 0 1em;
+  background: #c6d9f880;
+}
+
+.record {
+  display: flex;
+  align-items: center;
+}
+
+.record i {
+  width: 1.8em;
+  font: italic 1.35em/1.65 Georgia, serif;
+  color: #b9cbe9;
+}
+
+.signal > span,
+.record span span,
+.epoch span span {
+  display: inline-block;
+  width: .75em;
+  height: 1.2em;
+  line-height: 1.2;
+  overflow: hidden;
+  text-align: center;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+
+.signal > span {
+  width: .95em;
+}
+
+.time-scale {
+  position: relative;
+  height: 7px;
+  margin: 0.5em 0 .7em;
+  border-bottom: 1px solid #c1d8ff99;
+  background: repeating-linear-gradient(90deg, #d1e0ff99 0 1px, transparent 1px 5%);
+}
+
+.time-scale b {
+  position: absolute;
+  bottom: -3px;
+  width: 2px;
+  height: 14px;
+  background: white;
+  box-shadow: 0 0 4px #e1eaff;
+}
+
+.epoch {
+  color: #d1def3;
+  font-size: .86em;
+  letter-spacing: .04em;
+  margin: 2.5em 0;
+}
+
+/* 右下 · 航程仪 */
+.instrument {
+  position: absolute;
+  bottom: var(--dial-y);
+  right: var(--dial-x);
+  width: var(--dial-size);
+}
+
+.divisions {
+  stroke-width: 2;
+}
+
+.attitude {
+  stroke-width: 1.2;
+}
+
+@media (max-width: 900px), (orientation: portrait) {
+  .readings {
+    top: auto;
+    bottom: 6vh;
+    transform: none;
+  }
+
+  .prologue h1 {
+    font-size: min(5.2vw, var(--text-size));
+  }
+
+  .observatory {
+    font-size: 10px;
+    letter-spacing: .14em;
+  }
+
+  .observatory b {
+    display: none;
+  }
+}
+
+@media (max-height: 550px) {
+  .readings {
+    font-size: 10px;
+  }
+
+  .plate-title {
+    margin-bottom: .5em;
+  }
+
+  .time-scale {
+    margin-top: .45em;
+  }
+
+  .prologue h1 {
+    font-size: min(2.6vw, 5vh);
+  }
+
+  .prologue {
+    top: 39%;
+  }
+
+  .observatory {
+    top: 23px;
+  }
+}

@@ -145,7 +145,7 @@ function start() {
       white.style.opacity = String(lastWhite);
     }
     const waiting = shot.neptune && !neptuneReady;
-    ui.update({ position, shot, waiting });
+    ui.update({ position, shot, waiting, dt });
     if (waiting) {
       message(neptuneFailed ? '海王星加载失败，请检查 neptune.glb。可向上滚动返回。' : 'Loading Neptune…');
     } else {

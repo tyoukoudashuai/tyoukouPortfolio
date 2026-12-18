@@ -1,31 +1,81 @@
-html, body { margin: 0; background: #000; scrollbar-width: none; overscroll-behavior-y: none; }
-html::-webkit-scrollbar { display: none; }
-#app, #white { position: fixed; inset: 0; pointer-events: none; }
-#app { background: #000; }
-canvas { display: block; width: 100%; height: 100%; }
-#scroll-track { width: 1px; pointer-events: none; }
-#white { z-index: 30; background: white; opacity: 0; }
-#load-status { position: fixed; left: 50%; top: 82%; transform: translateX(-50%);
-  color: #ccd9f5; background: #0a0f1c; padding: .6em 1em; z-index: 40;
-  font: 12px/1.6 system-ui; border-radius: 4px; }
-#firstViewLogo {
+html, body {
+  margin: 0;
+  background: #000;
+  scrollbar-width: none;
+  overscroll-behavior-y: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+#app, #white {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#app {
+  background: #000;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#scroll-track {
+  width: 1px;
+  pointer-events: none;
+}
+
+#white {
+  z-index: 30;
+  background: white;
+  opacity: 0;
+}
+
+#load-status {
+  position: fixed;
+  left: 50%;
+  top: 82%;
+  transform: translateX(-50%);
+  color: #ccd9f5;
+  background: #0a0f1c;
+  padding: .6em 1em;
+  z-index: 40;
+  font: 12px/1.6 system-ui;
+  border-radius: 4px;
+}
+
+/* 字标和轨道只在这里定位。父层透明度由 earthSolar 统一写入。 */
+#first-view-art {
   position: fixed;
   top: 48%;
   left: 50%;
-  transform: translate(-50%, -50%);
   width: 85vw;
-  max-height: 100vh;
-  object-fit: contain;
+  transform: translate(-50%, -50%);
   opacity: 0;
   z-index: 10;
   pointer-events: none;
   user-select: none;
 }
 
+#firstViewLogo {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: 100vh;
+  object-fit: contain;
+}
+
 /* ==================================================
    ACT03 · WORK UI DESIGN
    ================================================== */
+
 #work-panel {
+
   /* 🟢 作品展示调试端口 */
   --panel-width: 29vw;
   --panel-right: 3.2vw;
@@ -42,8 +92,7 @@ canvas { display: block; width: 100%; height: 100%; }
   max-width: 520px;
   z-index: 10;
   color: var(--text-primary);
-  font-family:
-    "Inter",
+  font-family: "Inter",
     "Helvetica Neue",
     Arial,
     sans-serif;
@@ -51,6 +100,7 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 
 /* 保证 JS 的 hidden 属性正常工作 */
+
 #work-panel[hidden],
 #work-panel [hidden] {
   display: none !important;
@@ -59,6 +109,7 @@ canvas { display: block; width: 100%; height: 100%; }
 /* ==================================================
    01 · 章节标题
    ================================================== */
+
 .work-label {
   display: flex;
   align-items: center;
@@ -73,6 +124,7 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 
 /* 小型信号标记 */
+
 .work-status-dot {
   width: 5px;
   height: 5px;
@@ -83,6 +135,7 @@ canvas { display: block; width: 100%; height: 100%; }
 /* ==================================================
    02 · 作品编号
    ================================================== */
+
 #work-number {
   margin-bottom: 12px;
   font-family: monospace;
@@ -94,6 +147,7 @@ canvas { display: block; width: 100%; height: 100%; }
 /* ==================================================
    03 · 作品标题
    ================================================== */
+
 #work-title {
   margin: 0 0 24px;
   font-size: clamp(26px, 2.8vw, 50px);
@@ -106,6 +160,7 @@ canvas { display: block; width: 100%; height: 100%; }
 /* ==================================================
    04 · 作品预览
    ================================================== */
+
 .work-preview {
   position: relative;
   width: 100%;
@@ -116,6 +171,7 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 
 /* 图片 */
+
 #work-image {
   display: block;
   width: 100%;
@@ -127,11 +183,13 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 
 /* 鼠标经过时轻微放大 */
+
 .work-preview:hover #work-image {
   transform: scale(1.025);
 }
 
 /* 左上角定位线 */
+
 .work-preview::before {
   content: "";
   position: absolute;
@@ -146,6 +204,7 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 
 /* 右下角定位线 */
+
 .work-preview::after {
   content: "";
   position: absolute;
@@ -162,6 +221,7 @@ canvas { display: block; width: 100%; height: 100%; }
 /* ==================================================
    05 · 作品分类
    ================================================== */
+
 #work-category {
   margin-top: 20px;
   color: var(--text-accent);
@@ -173,6 +233,7 @@ canvas { display: block; width: 100%; height: 100%; }
 /* ==================================================
    06 · 作品介绍
    ================================================== */
+
 #work-description {
   margin: 12px 0 20px;
   min-height: 3.5em;
@@ -184,6 +245,7 @@ canvas { display: block; width: 100%; height: 100%; }
 /* ==================================================
    07 · 查看作品
    ================================================== */
+
 .work-action {
   min-height: 32px;
 }
@@ -218,6 +280,7 @@ canvas { display: block; width: 100%; height: 100%; }
 /* ==================================================
    08 · 底部固定信息
    ================================================== */
+
 .work-footer {
   display: flex;
   justify-content: space-between;
@@ -235,7 +298,9 @@ canvas { display: block; width: 100%; height: 100%; }
 /* ==================================================
    ACT03 · ABOUT ME
    ================================================== */
+
 #about-panel {
+
   /* 🟢 About Me 调试端口 */
   --panel-width: 34vw;
   --panel-left: 5vw;
@@ -252,8 +317,7 @@ canvas { display: block; width: 100%; height: 100%; }
   max-width: 560px;
   z-index: 10;
   color: var(--text-primary);
-  font-family:
-    "Inter",
+  font-family: "Inter",
     "Helvetica Neue",
     Arial,
     sans-serif;
@@ -336,30 +400,92 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 
 /* 短屏收紧留白，避免首尾被视口裁掉。 */
+
 @media (max-height: 680px) {
-  .about-label, .work-label { margin-bottom: 14px; padding-top: 10px; }
-  .about-name { font-size: min(6.5vw, 12vh); margin: 12px 0; }
-  .about-role, .about-footer, .work-footer { margin-top: 14px; }
-  .about-description { margin: 14px 0; line-height: 1.7; font-size: 14px; }
-  .about-skills, .about-footer { padding-top: 12px; }
-  .about-skills h3 { margin-bottom: 10px; }
-  #work-title { margin-bottom: 14px; }
-  .work-preview { max-height: 34vh; }
+
+  .about-label, .work-label {
+    margin-bottom: 14px;
+    padding-top: 10px;
+  }
+
+  .about-name {
+    font-size: min(6.5vw, 12vh);
+    margin: 12px 0;
+  }
+
+  .about-role, .about-footer, .work-footer {
+    margin-top: 14px;
+  }
+
+  .about-description {
+    margin: 14px 0;
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  .about-skills, .about-footer {
+    padding-top: 12px;
+  }
+
+  .about-skills h3 {
+    margin-bottom: 10px;
+  }
+
+  #work-title {
+    margin-bottom: 14px;
+  }
+
+  .work-preview {
+    max-height: 34vh;
+  }
 }
 
 @media (max-width: 700px) and (orientation: portrait) {
+
   #work-panel, #about-panel {
     box-sizing: border-box;
-    top: auto; bottom: 0; left: 0; width: 100%; max-width: none;
-    transform: none; padding: 6vh 6vw 4vh;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    transform: none;
+    padding: 6vh 6vw 4vh;
     background: linear-gradient(transparent, rgba(1, 4, 12, .91) 20%, #01040c);
   }
-  .work-preview { max-height: 24vh; }
-  .work-label, .about-label { margin-bottom: 12px; }
-  .about-name { margin: 10px 0; font-size: 44px; }
-  .about-role, .about-footer, .work-footer { margin-top: 12px; }
-  .about-description { margin: 14px 0; line-height: 1.6; }
-  #work-title { margin-bottom: 10px; }
-  #work-description { min-height: 0; margin-bottom: 10px; }
-  .work-action:has([hidden]) { display: none; }
+
+  .work-preview {
+    max-height: 24vh;
+  }
+
+  .work-label, .about-label {
+    margin-bottom: 12px;
+  }
+
+  .about-name {
+    margin: 10px 0;
+    font-size: 44px;
+  }
+
+  .about-role, .about-footer, .work-footer {
+    margin-top: 12px;
+  }
+
+  .about-description {
+    margin: 14px 0;
+    line-height: 1.6;
+  }
+
+  #work-title {
+    margin-bottom: 10px;
+  }
+
+  #work-description {
+    min-height: 0;
+    margin-bottom: 10px;
+  }
+
+  .work-action:has([hidden]) {
+    display: none;
+  }
 }

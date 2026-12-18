@@ -1,0 +1,231 @@
+/* FV2-2/3 · 天王星偏差示意 */
+#deviation {
+  position: absolute;
+  inset: 0;
+}
+
+.deviation-copy {
+  position: absolute;
+  left: var(--study-left);
+  top: var(--study-top);
+  transform: translateY(-50%);
+}
+
+.plate-index {
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  color: #ccd9f2;
+  font: 11px/1.4 Consolas, monospace;
+  white-space: pre;
+  letter-spacing: .24em;
+}
+
+.plate-index::after {
+  content: "";
+  width: 4.5em;
+  height: 1px;
+  background: linear-gradient(90deg, #d8e5ffac, transparent);
+}
+
+.deviation-copy h2 {
+  margin: .8em 0 0;
+  white-space: pre;
+  font: 400 var(--study-size)/1.85 "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
+  letter-spacing: .12em;
+}
+
+/* 上方横条仅在切换瞬间闪现 */
+.interference {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  top: 23%;
+  left: 19%;
+  width: 18vw;
+  height: clamp(8px, 1.2vh, 16px);
+  gap: .3vw;
+}
+
+.interference i {
+  background: #e3eaff;
+  border-bottom: 2px solid black;
+}
+
+/* 两侧测量尺 */
+.ruler {
+  position: absolute;
+  top: 24%;
+  height: 43%;
+  width: clamp(22px, 2.7vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid #c5d7ef48;
+}
+
+.ruler i {
+  height: 1px;
+  background: #cfdef1bc;
+}
+
+.ruler.west {
+  left: 2.5vw;
+}
+
+.ruler.east {
+  right: 2.5vw;
+  transform: scaleX(-1);
+}
+
+/* 手稿图版：底稿、计算虚线、观测实线、偏差标尺 */
+.orbit-study {
+  position: absolute;
+  left: var(--study-chartX);
+  top: var(--study-chartY);
+  width: var(--study-chartWidth);
+  max-width: 90vh;
+  transform: translate(-50%, -50%);
+  fill: none;
+  stroke: #dee8ff;
+  stroke-width: 1.4;
+  overflow: visible;
+}
+
+.construction {
+  stroke-opacity: .45;
+  stroke-width: 1;
+}
+
+.study-star {
+  fill: #fff;
+  stroke: none;
+  filter: drop-shadow(0 0 6px #e9f2ff);
+}
+
+.actual-path {
+  stroke-width: 1.7;
+}
+
+.predicted {
+  fill: #030814;
+}
+
+.observed {
+  fill: var(--study-color);
+  stroke: none;
+}
+
+.bracket {
+  stroke-width: 1;
+}
+
+.orbit-study text {
+  font: 17px "Yu Mincho", "MS Mincho", serif;
+  letter-spacing: .08em;
+  fill: #e4eeff;
+  paint-order: stroke fill;
+  stroke: #000;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.orbit-study .delta {
+  font: italic 21px Georgia, serif;
+}
+
+@media (orientation: portrait) {
+  .deviation-copy {
+    top: 25%;
+    left: 50%;
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+
+  .plate-index {
+    justify-content: center;
+  }
+
+  .plate-index::after {
+    display: none;
+  }
+
+  .deviation-copy h2 {
+    font-size: min(5.5vw, var(--study-size));
+  }
+
+  .orbit-study {
+    top: 52%;
+    left: 50%;
+    width: min(83vw, 57vh);
+  }
+
+  .orbit-study text {
+    font-size: 21px;
+  }
+
+  .interference {
+    top: 14%;
+    width: 33vw;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 900px) {
+  .deviation-copy {
+    left: 10%;
+    top: 36%;
+  }
+
+  .deviation-copy h2 {
+    font-size: 2.45vw;
+  }
+
+  .orbit-study {
+    top: 39%;
+    width: min(44vw, 74vh);
+  }
+
+  .interference {
+    top: 18%;
+  }
+}
+
+
+/* 左侧手稿公式，符号用斜体，函数名与下标使用正体 */
+.study-math {
+  display: flex;
+  align-items: baseline;
+  gap: 1.4em;
+  margin-top: 1.6em;
+  color: #ccd9ee;
+  font: italic 18px/1.2 "Cambria Math", "Times New Roman", serif;
+  letter-spacing: .045em;
+}
+
+.study-math span + span {
+  border-left: 1px solid #b6ceea66;
+  padding-left: 1.4em;
+}
+
+.study-math em,
+.study-math sub {
+  font-style: normal;
+}
+
+.study-math sub {
+  font-size: .65em;
+  letter-spacing: .02em;
+}
+
+@media (orientation: portrait) {
+  .study-math {
+    justify-content: center;
+    margin-top: .85em;
+  }
+}
+
+@media (max-height: 550px) {
+  .study-math {
+    margin-top: .5em;
+  }
+}

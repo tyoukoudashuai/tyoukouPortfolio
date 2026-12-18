@@ -1,0 +1,86 @@
+/* FV2-3/3 · 中轴天文图版。刻度、图线和星芒均由镜头进度更新。 */
+#inference {
+  position: absolute;
+  inset: 0;
+}
+
+.inference-plate {
+  position: absolute;
+  width: var(--inference-width);
+  left: 50%;
+  top: var(--inference-chartY);
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  fill: none;
+  stroke: #d7e5fb;
+  stroke-width: 1;
+}
+
+.inference-lines ellipse {
+  stroke-width: 1.6;
+  stroke-opacity: .65;
+}
+
+.projection {
+  stroke-width: 1.5;
+}
+
+.graduations {
+  stroke-width: 5;
+  stroke-opacity: .65;
+}
+
+.therefore {
+  fill: #d1def6;
+  stroke: none;
+  font: italic 20px Georgia, serif;
+}
+
+.relay {
+  stroke: none;
+}
+
+.sighting {
+  filter: drop-shadow(0 0 7px #b5d8ff);
+}
+
+/* 文字独立定位，方便和下一幕接力。 */
+.inference-copy {
+  position: absolute;
+  left: 50%;
+  top: var(--inference-textY);
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.inference-copy h2 {
+  font: 400 var(--inference-size)/1.8 "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
+  letter-spacing: .12em;
+  margin: .75em 0 0;
+  white-space: pre;
+}
+
+@media (orientation: portrait) {
+  .inference-plate {
+    width: 79vw;
+    top: 30%;
+  }
+
+  .inference-copy {
+    top: 54%;
+  }
+
+  .inference-copy h2 {
+    font-size: min(5.5vw, var(--inference-size));
+  }
+}
+
+@media (max-height: 550px) and (orientation: landscape) {
+  .inference-plate {
+    width: 65vh;
+  }
+
+  .inference-copy h2 {
+    font-size: 4.3vh;
+  }
+}

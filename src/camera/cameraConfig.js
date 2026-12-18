@@ -5,7 +5,7 @@
 // 其余段为滚动像素。damping 越大跟手越紧，maxSpeed 为每秒最多走几段。
 // 正放、倒放共用同一行。每段独立，可以只改一段。
 export const MOTION = {
-  AB:      { scroll: 5.25, unit: 'screen', damping: 5, maxSpeed: 1.05 },
+  AB:      { scroll: 15, unit: 'screen', damping: 3, maxSpeed: 1.05 },
   BC:      { scroll: 9.75, unit: 'screen', damping: 5, maxSpeed: 1.05 },
   white:   { scroll: 10, damping: 12, maxSpeed: 2 },
   arrival: { scroll: 5000, damping: 4, maxSpeed: 1.05 },
@@ -21,7 +21,7 @@ export const WHITE = { fullAt: 0.001, clearFrom: 0.002 };
 // ── 03 地球 → 太阳系 ───────────────────────────────────────────
 export const firstViewConfig = {
   fov: 45, backgroundIntensity: 0.4, logoOpacity: 1,
-  backgroundFadeEnd: 0.30, logoFadeEnd: 0.40, // AB 的前 30%、40%
+  backgroundFadeEnd: 0.30, logoFadeEnd: 0.30, // AB 的前 30%、40%
   solarFadeStart: 0, solarFadeEnd: 0.16,       // BC 的前 16%
   revealHold: 0, // BC 起步前在 B 停留的比例，0 表示立即出发
   approachEase: 0.18 // BC 末端减速的比例。设成 0 即恢复原始等进度航行
@@ -33,13 +33,13 @@ export const cameraPoints = {
     lookAt:   { x: 3.76, y: 143.15, z: 2.43 }
   },
   B: {
-    position: { x: 30, y: 110, z: 21 },
+    position: { x: 30, y: 100, z: 21 },
     lookAt:   { x: 3.76, y: 143.15, z: 2.43 }
   }
 };
 // C 始终瞄准白色海王星。终点和第二个控制点自动由下列参数换算。
 export const solarLayout = {
-  anchor: { x: 32.8412, y: 106.4105, z: 23.0107 },
+  anchor: { x: 32.8412, y: 96.4105, z: 23.0107 },
   scale: 10, innerOrbitScale: 2.5, orbitRoll: -15,
   control1: { x: 26.27624, y: 114.03929, z: 18.58801 },
   control2Forward: 0.01, control2Side: -0.4, control2Lift: 0.05,
